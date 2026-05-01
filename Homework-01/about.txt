@@ -1,2 +1,3 @@
 This project is created to demonstrate basic Git commands: 
 clone, add, commit, and push.
+I am improving my technical skills step by step.
