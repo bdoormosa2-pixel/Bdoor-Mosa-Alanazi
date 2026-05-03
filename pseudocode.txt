@@ -1,0 +1,120 @@
+START
+
+DISPLAY "Login or Create Account"
+
+IF user chooses "Login" THEN
+    INPUT email, password
+    IF email/password incorrect THEN
+        DISPLAY "Error - return to login"
+        GO TO Login
+    ELSE
+        login_success = TRUE
+    ENDIF
+
+ELSE IF user chooses "Create Account" THEN
+    INPUT email, password, phone
+    SEND verification_code
+    INPUT verification_code
+    IF code incorrect THEN
+        DISPLAY "Login error"
+        GO TO Login
+    ELSE
+        login_success = TRUE
+    ENDIF
+ENDIF
+
+
+IF login_success = TRUE THEN
+    DISPLAY "Tests page"
+    DISPLAY "List of tests"
+    SELECT test
+
+    DISPLAY test_details (name, fees, dates, locations)
+
+    IF no_seats_available THEN
+        DISPLAY "Return to test selection"
+        GO TO test selection
+    ELSE
+        SELECT date, time, income
+        PROCESS payment
+
+        IF payment_failed THEN
+            DISPLAY "Return to payment page"
+            REPEAT payment
+        ELSE
+            DISPLAY "Booking confirmation"
+        ENDIF
+    ENDIF
+ENDIF
+
+
+// يوم الاختبار
+DISPLAY "Test day"
+
+IF student_did_not_attend THEN
+    RECORD absence
+    COUNT attempt
+    DISPLAY "Results issued"
+    END PROGRAM
+ELSE
+    TAKE test
+    RECORD result
+ENDIF
+
+
+// المحاولة الأولى
+IF result = PASS THEN
+    DISPLAY "Success"
+    DISPLAY "Results and certificate issued"
+    END PROGRAM
+ELSE
+    DISPLAY "Fail - first time"
+    PAY 50% fee
+
+    PROCESS payment
+    IF payment_failed THEN
+        RETURN to payment
+    ENDIF
+ENDIF
+
+
+// المحاولة الثانية
+TAKE second_test
+
+IF result = PASS THEN
+    DISPLAY "Success"
+    DISPLAY "Results and certificate issued"
+    END PROGRAM
+ELSE
+    DISPLAY "Fail - second time"
+    PAY 25% fee
+
+    PROCESS payment
+    IF payment_failed THEN
+        RETURN to payment
+    ENDIF
+ENDIF
+
+
+// المحاولة الثالثة
+TAKE third_test
+
+IF result = PASS THEN
+    DISPLAY "Success"
+    DISPLAY "Results and certificate issued"
+    END PROGRAM
+ELSE
+    DISPLAY "Fail - third time"
+    PAY 100% fee
+    WAIT 1 month
+
+    PROCESS payment
+    IF payment_failed THEN
+        RETURN to payment
+    ENDIF
+
+    DISPLAY "Banned permanently"
+ENDIF
+
+
+END
