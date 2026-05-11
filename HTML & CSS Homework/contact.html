@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="style.css">
+    <title>Contact Me</title>
+</head>
+<body>
+    <header>
+         
+        <nav class="nav-menu">
+       <a href="index.html" class="nav-link">index</a>
+        <a href="about.html" class="nav-link">About</a>
+         <a href="table.html" class="nav-link">Table</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    
+    </header>
+    <h1>Contact Form</h1>
+        
+        <!-- بداية النموذج -->
+        <form>
+            <!-- حقل الاسم (Text) -->
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" placeholder="Enter your full name"><br><br>
+
+            <!-- حقل البريد الإلكتروني (Email) -->
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="example@mail.com"><br><br>
+
+            <!-- حقل كلمة المرور (Password) -->
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password"><br><br>
+
+            <!-- حقل الجنس (Radio) -->
+            <label>Gender:</label><br>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label><br><br>
+
+            <!-- حقل المهارات (Checkbox) -->
+            <label>Skills:</label><br>
+            <input type="checkbox" id="html" name="skills" value="HTML">
+            <label for="html">HTML</label>
+            <input type="checkbox" id="css" name="skills" value="CSS">
+            <label for="css">CSS</label>
+            <input type="checkbox" id="python" name="skills" value="Python">
+            <label for="python">Python</label><br><br>
+
+            <!-- قائمة الدول (Select Dropdown) -->
+            <label for="country">Country:</label><br>
+            <select id="country" name="country">
+                <option value="saudi">Saudi Arabia</option>
+                <option value="uae">UAE</option>
+                <option value="kuwait">Kuwait</option>
+            </select><br><br>
+
+            <!-- حقل المدينة باستخدام (Datalist) -->
+            <label for="city">City:</label><br>
+            <input list="cities" id="city" name="city" placeholder="Choose or type a city">
+            <datalist id="cities">
+                <option value="Riyadh">
+                <option value="Al-Kharj">
+                <option value="Dammam">
+                <option value="Jeddah">
+            </datalist><br><br>
+
+            <!-- حقل الرسالة (Textarea) -->
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="4" cols="30" placeholder="Write your message here..."></textarea><br><br>
+
+            <!-- أزرار الإرسال والمسح -->
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </form>
+       
+</body>
+</html>
